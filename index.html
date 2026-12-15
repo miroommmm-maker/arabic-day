@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://miroommmm-maker.github.io/arabic-day/og.jpg?v=2">
-<meta name="claude:search" content="مبادرة «ريشةُ الفنان بين اللهجة والبيان» لليوم العالمي للغة العربية: غلاف متحرك، لعبة كلمات قطرية تتحول إلى الفصحى، ولوحات للحروف العربية.">
+<meta name="claude:search" content="مبادرة «ريشةُ الفنان بين اللهجة والبيان» لليوم العالمي للغة العربية: غلاف متحرك، لعبة كلمات من اللهجة الخليجية تتحول إلى الفصحى، ولوحات للحروف العربية.">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#4e0113;--gold:#e8cf92;--gold2:#c9a35a;--ink:#3a0a1b;--bar:76px}
@@ -236,14 +236,14 @@ body.actmode{overflow:auto;justify-content:flex-start}
 <section id="act" aria-label="النشاط الأول">
   <div class="k">النشاط الأول</div>
   <h1>من لهجتي إلى فصحى الضاد</h1>
-  <p class="lead">اكتبي كلمة بلهجتنا القطرية، أو اختاري كلمة من القائمة، وشاهدي كيف تبدو بالفصحى.</p>
+  <p class="lead">اكتبي كلمة بلهجتنا الخليجية، أو اختاري كلمة من القائمة، وشاهدي كيف تبدو بالفصحى.</p>
   <form class="row" id="f" autocomplete="off">
-    <input id="wi" type="text" maxlength="20" placeholder="اكتبي كلمة قطرية" aria-label="كلمة قطرية" enterkeyhint="go">
+    <input id="wi" type="text" maxlength="20" placeholder="اكتبي كلمة من لهجتنا" aria-label="كلمة من لهجتنا" enterkeyhint="go">
     <button class="go" type="submit">حوِّل</button>
   </form>
   <div id="res" aria-live="polite">
     <div class="pair" id="pair">
-      <div class="box"><small>بالقطرية</small><b id="a"></b></div>
+      <div class="box"><small>باللهجة</small><b id="a"></b></div>
       <div class="arrow" aria-hidden="true">←</div>
       <div class="box f"><small>بالفصحى</small><b id="b"></b></div>
     </div>
@@ -424,7 +424,7 @@ $('#f').onsubmit=e=>{e.preventDefault();const t=$('#wi').value.trim();if(!t){toa
  $('#cp').style.display='';const n=norm(t);
  if(byAm.has(n))show(byAm.get(n),t,false);else if(byFu.has(n))show(byFu.get(n),t,true);else notFound(t)};
 $('#more').onclick=renderChips;
-$('#cp').onclick=async()=>{if(!last)return;const txt='بالقطرية: '+last.a+' ← بالفصحى: '+last.b+'\n#ريشة_الفنان';try{await navigator.clipboard.writeText(txt);toast('تم نسخ النتيجة')}catch(e){toast('تعذّر النسخ، انسخ النتيجة يدويًا')}};
+$('#cp').onclick=async()=>{if(!last)return;const txt='باللهجة: '+last.a+' ← بالفصحى: '+last.b+'\n#ريشة_الفنان';try{await navigator.clipboard.writeText(txt);toast('تم نسخ النتيجة')}catch(e){toast('تعذّر النسخ، انسخ النتيجة يدويًا')}};
 
 /* ===== النشاط الثاني: حرف يرسم وطن ===== */
 const LET=[["أ", "alef", "شجرة الغاف"], ["ب", "ba", "برج برزان"], ["ت", "ta", "التمر"], ["ث", "tha", "ثعلب الصحراء"], ["ج", "jim", "الجمل"], ["ح", "ha2", "الحصان العربي"], ["خ", "kha", "الخيمة التراثية"], ["د", "dal", "دلّة القهوة"], ["ذ", "dhal", "ذهب الكثبان"], ["ر", "ra", "الرباب"], ["ز", "zay", "زورق الصيد"], ["س", "sin", "سوق واقف"], ["ش", "shin", "الشاطئ"], ["ص", "sad", "الصقر"], ["ض", "dad", "مجلس الضيافة"], ["ط", "ta2", "الطبل"], ["ظ", "zha", "الظبي"], ["ع", "ain", "علم الوطن"], ["غ", "ghain", "غوّاص اللؤلؤ"], ["ف", "fa", "الفانوس التراثي"], ["ق", "qaf", "قلعة الزبارة"], ["ك", "kaf", "كتارا"], ["ل", "lam", "اللؤلؤة"], ["م", "mim", "المحمل الشراعي"], ["ن", "noon", "النخلة"], ["ه", "ha", "الهدهد"], ["و", "waw", "الواحة"], ["ي", "ya", "اليمامة"]];
