@@ -15,7 +15,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://miroommmm-maker.github.io/arabic-day/og.jpg?v=2">
 <meta name="claude:search" content="مبادرة «ريشةُ الفنان بين اللهجة والبيان» لليوم العالمي للغة العربية: غلاف متحرك، لعبة كلمات من اللهجة الخليجية تتحول إلى الفصحى، ولوحات للحروف العربية.">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@700&family=Lalezar&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;900&family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@700&family=Lalezar&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="art/bg.jpg">
 <style>
 :root{--bg:#4e0113;--gold:#e8cf92;--gold2:#c9a35a;--ink:#3a0a1b;--bar:76px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -549,7 +550,7 @@ renderChips();progress();
 
 let ai=0;setInterval(()=>{const im=document.querySelectorAll('#art img');if(!im.length||$('#cover').style.display==='none')return;im[ai].classList.remove('on');ai=(ai+1)%im.length;im[ai].classList.add('on')},2800);
 const im=new Image();im.src='art/bg.jpg';
-setTimeout(()=>{try{LET.forEach((L,i)=>setTimeout(()=>{const x=new Image();x.src='art/'+L[1]+'.jpg'},i*350))}catch(e){}},4000);
+setTimeout(()=>{try{LET.forEach((L,i)=>setTimeout(()=>{const x=new Image();x.src='art/'+L[1]+'.jpg'},i*350))}catch(e){}},12000);
 const gate=$('#gate');gate.onclick=()=>{gate.classList.add('off');ardaPlay();play();setTimeout(()=>gate.remove(),700)};
 </script>
 </body>
