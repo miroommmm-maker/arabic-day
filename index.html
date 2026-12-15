@@ -549,6 +549,7 @@ renderChips();progress();
 
 let ai=0;setInterval(()=>{const im=document.querySelectorAll('#art img');if(!im.length||$('#cover').style.display==='none')return;im[ai].classList.remove('on');ai=(ai+1)%im.length;im[ai].classList.add('on')},2800);
 const im=new Image();im.src='art/bg.jpg';
+setTimeout(()=>{try{LET.forEach((L,i)=>setTimeout(()=>{const x=new Image();x.src='art/'+L[1]+'.jpg'},i*350))}catch(e){}},4000);
 const gate=$('#gate');gate.onclick=()=>{gate.classList.add('off');ardaPlay();play();setTimeout(()=>gate.remove(),700)};
 </script>
 </body>
