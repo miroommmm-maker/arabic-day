@@ -170,6 +170,18 @@ body.actmode{overflow:auto;justify-content:flex-start}
 #act4 .acts{flex:none;flex-wrap:nowrap;gap:8px}
 #act4 .acts .cta{width:calc(50% - 4px);min-width:0;min-height:42px;font-size:15px}
 @media (max-height:660px){#act4 .lead2{display:none}}
+#act45{display:none;flex-direction:column;align-items:center;text-align:center;width:min(100vw,520px);margin:0 auto}
+#act45.on{display:flex;height:100dvh;min-height:0;padding:14px 16px;gap:14px;overflow:hidden;justify-content:space-between}
+#act45 .hd2{display:flex;flex-direction:column;align-items:center;flex:none}
+#act45 .k{color:var(--gold);font-size:13px;font-weight:700;margin:0}
+#act45 h1{margin:0;font-size:clamp(24px,7vw,32px);line-height:1.3;color:var(--gold);font-family:'Reem Kufi','Tajawal',sans-serif}
+#act45 .lead2{margin:4px 0 0;font-size:15px;color:#faf3e3cc;line-height:1.5}
+#act45 .dad{flex:none;width:min(46vw,34dvh);aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 7px #4e0113,0 0 0 9px #d9b45b66;display:grid;place-items:center;font-family:'Reem Kufi','Tajawal',sans-serif;font-size:min(30vw,22dvh);line-height:1;color:var(--gold)}
+#act45 #gw{flex:none;display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;min-height:58px;font-size:22px;text-decoration:none;box-sizing:border-box}
+#act45 .hint5{flex:none;margin:0;font-size:14px;color:#faf3e3b3;line-height:1.6;max-width:330px}
+#act45 .acts{flex:none;flex-wrap:nowrap;gap:8px;width:100%}
+#act45 .acts .cta{width:calc(50% - 4px);min-width:0;min-height:42px;font-size:15px}
+@media (max-height:640px){#act45 .lead2,#act45 .hint5{display:none}}
 #act5{display:none;flex-direction:column;align-items:center;text-align:center;width:min(100vw,520px);margin:0 auto}
 #act5.on{display:flex;height:100dvh;min-height:0;padding:8px 12px;gap:8px;overflow:hidden}
 #act5 .fr5{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;container-type:size}
@@ -293,7 +305,14 @@ body.actmode{overflow:auto;justify-content:flex-start}
   <button class="cta ready" id="np4">صورة أخرى</button>
   <div id="pl4" role="group" aria-label="لوحة الألوان"></div>
   <div class="row4"><button class="cta" id="un4">تراجع</button><button class="cta" id="rs4">مسح الألوان</button><button class="cta ready" id="sv4">حفظ الصورة</button></div>
-  <div class="acts"><button class="cta" id="next4">ختام الرحلة</button><button class="cta" id="prev4">السابق</button></div>
+  <div class="acts"><button class="cta" id="next4">التالي</button><button class="cta" id="prev4">السابق</button></div>
+</section>
+<section id="act45" aria-label="النشاط الخامس">
+  <div class="hd2"><span class="k">النشاط الخامس</span><h1>كلمتي للغة العربية</h1><p class="lead2">اكتبي كلمةً تعبّر عن حبّكِ للغة العربية، وشاركيها مع الجميع</p></div>
+  <div class="dad" aria-hidden="true">ض</div>
+  <a class="cta ready" id="gw" href="https://answergarden.ch/5268148" target="_blank" rel="noopener">شاركي كلمتك</a>
+  <p class="hint5">تفتح الكلمات في صفحة جديدة، فتشاهدين كلمات الجميع في سحابةٍ واحدة، ثم ارجعي إلى هنا.</p>
+  <div class="acts"><button class="cta" id="next45">ختام الرحلة</button><button class="cta" id="prev45">السابق</button></div>
 </section>
 <section id="act5" aria-label="ختام الرحلة">
   <div class="fr5"><img src="art/end.jpg" alt="ختام الرحلة: وَهُنَا تَنْتَهِي رِحْلَتُنَا بَيْنَ لَوْنٍ وَحَرْفٍ، وَبَيْنَ لَهْجَةٍ وَبَيَانٍ… لُغَتِي هُوِيَّتِي، وَفَنِّي بَصْمَتِي، وَوَطَنِي فَخْرِي."></div>
@@ -544,8 +563,11 @@ function build4(){if(b4)return;b4=true;
 const go4=on=>{$('#act3').classList.toggle('on',!on);$('#act4').classList.toggle('on',on);$('#outbox').style.display='none';scrollTo(0,0);if(on){build4();if(!lab)load4(p4)}};
 $('#next3').onclick=()=>go4(true);
 $('#prev4').onclick=()=>go4(false);
-const go5=on=>{$('#act4').classList.toggle('on',!on);$('#act5').classList.toggle('on',on);$('#outbox').style.display='none';scrollTo(0,0)};
-$('#next4').onclick=()=>go5(true);
+const go45=on=>{$('#act4').classList.toggle('on',!on);$('#act45').classList.toggle('on',on);$('#outbox').style.display='none';scrollTo(0,0)};
+const go5=on=>{$('#act45').classList.toggle('on',!on);$('#act5').classList.toggle('on',on);scrollTo(0,0)};
+$('#next4').onclick=()=>go45(true);
+$('#prev45').onclick=()=>go45(false);
+$('#next45').onclick=()=>go5(true);
 $('#nx5').onclick=()=>{$('#act5').classList.remove('on');document.body.classList.remove('actmode');$('#cover').style.display='flex'};
 $('#pv5').onclick=()=>go5(false);
 
