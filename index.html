@@ -162,6 +162,7 @@ body.actmode{overflow:auto;justify-content:flex-start}
 .sw{height:32px;min-width:0;border-radius:9px;border:1px solid #e8cf9299;padding:0}
 .sw.on{outline:3px solid var(--gold);outline-offset:2px}
 .pc:focus-visible,.sw:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#np4{flex:none;width:100%;min-height:40px;font-size:15px}
 .row4{flex:none;display:flex;gap:8px;width:100%}
 .row4 .cta{flex:1;min-width:0;width:auto;min-height:42px;font-size:15px;padding:0 6px}
 .row4 #sv4{flex:1.5}
@@ -289,6 +290,7 @@ body.actmode{overflow:auto;justify-content:flex-start}
   <div id="tl4" role="group" aria-label="اختيار المعلم"></div>
   <figure id="fig4"><canvas id="c4" width="900" height="900" role="img" aria-label="لوحة التلوين"></canvas></figure>
   <p id="nm4"></p>
+  <button class="cta ready" id="np4">صورة أخرى</button>
   <div id="pl4" role="group" aria-label="لوحة الألوان"></div>
   <div class="row4"><button class="cta" id="un4">تراجع</button><button class="cta" id="rs4">مسح الألوان</button><button class="cta ready" id="sv4">حفظ الصورة</button></div>
   <div class="acts"><button class="cta" id="next4">ختام الرحلة</button><button class="cta" id="prev4">السابق</button></div>
@@ -533,6 +535,7 @@ function build4(){if(b4)return;b4=true;
  const cv=$('#c4');cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();fill4(Math.floor((e.clientX-r.left)/r.width*N4),Math.floor((e.clientY-r.top)/r.height*N4))});
  $('#un4').onclick=()=>{const h=hist.pop();if(!h)return;if(h[1]){colr[h[0]]=h[1];paint4(h[0],h[1])}else{delete colr[h[0]];paint4(h[0],'#ffffff')}render4();ui4()};
  $('#rs4').onclick=()=>{if(!lab)return;colr={};hist=[];cd.data.fill(255);render4();ui4()};
+ $('#np4').onclick=()=>load4((p4+1)%PIC.length);
  $('#sv4').onclick=async()=>{if(!lab)return;const c=$('#c4');
   try{const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
    try{const d=window.claude&&await window.claude.use('downloads');if(d&&b){await d.save({filename:'alwani-watani-'+PIC[p4][0]+'.jpg',data:b});toast('تم حفظ الصورة');return}}catch(e){if(e&&e.code==='declined'){return}}
